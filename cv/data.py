@@ -10,10 +10,9 @@ PROFILE = {
     "title": "Étudiant en Systemes d'Informatique et Logiciels",
     "tagline": "Je construis des applications web et j'apprends à les protéger.",
     "summary": (
-        "Étudiant passionné par le développement web sécurisé. Ce site est mon projet de "
-        "cours : une application Django de gestion d'incidents, déployée sur Vercel avec une "
-        "base PostgreSQL, protégée par une chaîne CI/CD et des contrôles de sécurité."
+        "Étudiant en Systèmes Informatiques et Logiciels, passionné par le développement web sécurisé et les solutions logicielles."
     ),
+    
     "location": "Abidjan, Côte d'Ivoire",
     "github": "https://github.com/eezoua19",
     # Laisser vide pour ne rien afficher. Ne pas publier de téléphone/adresse privés.
