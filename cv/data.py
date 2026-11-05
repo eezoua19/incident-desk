@@ -14,11 +14,11 @@ PROFILE = {
         "cours : une application Django de gestion d'incidents, déployée sur Vercel avec une "
         "base PostgreSQL, protégée par une chaîne CI/CD et des contrôles de sécurité."
     ),
-    "location": "À compléter (ville, pays)",
+    "location": "Abidjan, Côte d'Ivoire",
     "github": "https://github.com/eezoua19",
     # Laisser vide pour ne rien afficher. Ne pas publier de téléphone/adresse privés.
-    "email": "",
-    "linkedin": "",
+    "email": "ezouaemmanuel07@gmail.com",
+    "linkedin": "https://ci.linkedin.com/in/eezoua19",
 }
 
 # Niveau de 1 à 5. "category" sert au filtre interactif.
@@ -75,6 +75,6 @@ EDUCATION = [
 ]
 
 LANGUAGES = [
-    {"name": "Français", "level": "À compléter"},
-    {"name": "Anglais", "level": "À compléter"},
+    {"name": "Français", "level": "Parfait"},
+    {"name": "Anglais", "level": "Moyen"},
 ]
