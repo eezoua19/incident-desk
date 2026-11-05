@@ -6,8 +6,8 @@ Do not put a private phone number or home address on a public page.
 """
 
 PROFILE = {
-    "name": "Emmanuel Ezoua",
-    "title": "Étudiant en sécurité des applications",
+    "name": "Aka Ange Noël Emmanuel Ezoua",
+    "title": "Étudiant en Systemes d'Informatique et Logiciels",
     "tagline": "Je construis des applications web et j'apprends à les protéger.",
     "summary": (
         "Étudiant passionné par le développement web sécurisé. Ce site est mon projet de "
