@@ -47,7 +47,7 @@ PROJECTS = [
         "tags": ["Django", "PostgreSQL", "CI/CD", "Sécurité"],
     },
     {
-        "name": "EcoleNumeriqueCI",
+        "name": "ÉcoleNumeriqueCI",
         "period": "2026",
         "summary": "ÉcoleNumériqueCI - Système de Gestion Scolaire (projet en cours)",
         "details": ["À compléter."],
