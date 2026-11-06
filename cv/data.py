@@ -12,7 +12,7 @@ PROFILE = {
     "summary": (
         "Étudiant en Systèmes Informatiques et Logiciels, passionné par le développement web sécurisé et les solutions logicielles."
     ),
-    
+
     "location": "Abidjan, Côte d'Ivoire",
     "github": "https://github.com/eezoua19",
     # Laisser vide pour ne rien afficher. Ne pas publier de téléphone/adresse privés.
@@ -47,9 +47,9 @@ PROJECTS = [
         "tags": ["Django", "PostgreSQL", "CI/CD", "Sécurité"],
     },
     {
-        "name": "À compléter — autre projet",
-        "period": "À compléter",
-        "summary": "Décris ici un autre projet personnel ou scolaire.",
+        "name": "EcoleNumeriqueCI",
+        "period": "2026",
+        "summary": "ÉcoleNumériqueCI - Système de Gestion Scolaire (projet en cours)",
         "details": ["À compléter."],
         "tags": ["À compléter"],
     },
