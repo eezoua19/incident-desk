@@ -23,21 +23,7 @@
   var printBtn = document.getElementById("print-cv");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
 
-  // 3. Typing effect for the tagline (skipped for reduced-motion users).
-  var typed = document.getElementById("typed");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (typed && !reduce) {
-    var full = typed.getAttribute("data-text") || "";
-    var i = 0;
-    typed.textContent = "";
-    typed.setAttribute("aria-label", full);
-    (function tick() {
-      typed.textContent = full.slice(0, ++i);
-      if (i < full.length) window.setTimeout(tick, 28);
-    })();
-  }
-
-  // 4. Highlight the current section in the tab bar and animate skill bars in.
+  // 3. Highlight the current section in the tab bar and animate skill bars in.
   var tabs = document.querySelectorAll(".cv-tabs a");
   var sections = [];
   tabs.forEach(function (a) {

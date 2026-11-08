@@ -1,65 +1,81 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ profile.name }} · CV{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=2">{% endblock %}
 {% block content %}
-<section class="cv-hero" id="top">
-  <p class="eyebrow">CURRICULUM VITAE</p>
-  <h1>{{ profile.name }}<span class="heading-dot">.</span></h1>
-  <p class="cv-title">{{ profile.title }}</p>
-  <p class="lead cv-lead"><span id="typed" data-text="{{ profile.tagline }}">{{ profile.tagline }}</span></p>
-  <p class="cv-summary">{{ profile.summary }}</p>
-  <ul class="cv-links">
-    <li><span class="muted">{{ profile.location }}</span></li>
-    {% if profile.github %}<li><a href="{{ profile.github }}" rel="noopener noreferrer" target="_blank">GitHub ↗</a></li>{% endif %}
-    {% if profile.linkedin %}<li><a href="{{ profile.linkedin }}" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></li>{% endif %}
-    {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
-  </ul>
-  <div class="cv-actions">
-    {% if user.is_authenticated %}<a class="button-primary" href="{% url 'incidents:list' %}">Open Incident Desk <span aria-hidden="true">→</span></a>
-    {% else %}<span class="small muted">Use “Sign in” in the menu to open the Incident Desk application.</span>{% endif %}
-    <button class="button-quiet" type="button" id="print-cv">Print / save as PDF</button>
+<section class="cv-hero" id="top" aria-labelledby="cv-name">
+  <div class="cv-hero-main">
+    <p class="eyebrow">CURRICULUM VITAE</p>
+    <h1 id="cv-name">{{ profile.name }}<span class="heading-dot">.</span></h1>
+    <p class="cv-title">{{ profile.title }}</p>
+    <p class="lead cv-lead">{{ profile.tagline }}</p>
+    <p class="cv-summary">{{ profile.summary }}</p>
+    <div class="cv-actions">
+      {% if user.is_authenticated %}<a class="button-primary" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>
+      {% else %}<span class="small muted">Connectez-vous pour accéder à Incident Desk.</span>{% endif %}
+      <button class="button-quiet" type="button" id="print-cv">Imprimer / enregistrer en PDF</button>
+    </div>
   </div>
+  <aside class="cv-contact" aria-label="Coordonnées et liens">
+    <h2 class="cv-contact-title">Coordonnées</h2>
+    <ul class="cv-contact-list">
+      <li><span class="cv-contact-label">Localisation</span>{{ profile.location }}</li>
+      {% if profile.email %}<li><span class="cv-contact-label">E-mail</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+      {% if profile.github %}<li><span class="cv-contact-label">GitHub</span><a href="{{ profile.github }}" rel="noopener noreferrer" target="_blank">Voir le profil ↗</a></li>{% endif %}
+      {% if profile.linkedin %}<li><span class="cv-contact-label">LinkedIn</span><a href="{{ profile.linkedin }}" rel="noopener noreferrer" target="_blank">Voir le profil ↗</a></li>{% endif %}
+    </ul>
+  </aside>
 </section>
 
-<nav class="cv-tabs" aria-label="CV sections">
-  <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#languages">Languages</a>
+<nav class="cv-tabs" aria-label="Sections du CV">
+  <a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#languages">Langues</a>
 </nav>
 
-<section class="card cv-card" id="skills"><div class="panel-heading"><h2>Skills</h2><span class="small muted">Filter by category</span></div>
+<section class="card cv-card" id="skills" aria-labelledby="skills-title">
+  <div class="panel-heading"><div><span class="section-kicker">01 / Expertise</span><h2 id="skills-title">Compétences</h2></div><span class="small muted">Filtrer par domaine</span></div>
   <div class="cv-body">
-    <div class="chip-row" role="group" aria-label="Skill categories">
-      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+    <div class="chip-row" role="group" aria-label="Filtrer les compétences">
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Toutes</button>
       {% for category in skill_categories %}<button type="button" class="chip" data-filter="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}
     </div>
     <ul class="skill-grid">
-      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span>{{ skill.name }}</span><span class="muted small">{{ skill.category }}</span></div>
-        <div class="bar lvl-{{ skill.level }}" role="img" aria-label="Level {{ skill.level }} out of 5"><span></span></div></li>{% endfor %}
+      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span>{{ skill.name }}</span><span class="skill-level" aria-label="Niveau {{ skill.level }} sur 5">{{ skill.level }}/5</span></div>
+        <div class="bar lvl-{{ skill.level }}" role="img" aria-label="Niveau {{ skill.level }} sur 5"><span></span></div></li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="card cv-card" id="projects"><div class="panel-heading"><h2>Projects</h2><span class="small muted">Click to expand</span></div>
+<section class="card cv-card" id="projects" aria-labelledby="projects-title">
+  <div class="panel-heading"><div><span class="section-kicker">02 / Réalisations</span><h2 id="projects-title">Projets</h2></div></div>
   <div class="cv-body">{% for project in projects %}
-    <details class="cv-item"{% if forloop.first %} open{% endif %}><summary><strong>{{ project.name }}</strong><span class="muted small">{{ project.period }}</span></summary>
+    <article class="cv-item">
+      <div class="cv-item-heading"><h3>{{ project.name }}</h3><span class="cv-item-meta">{{ project.period }}</span></div>
       <p>{{ project.summary }}</p><ul>{% for line in project.details %}<li>{{ line }}</li>{% endfor %}</ul>
-      <p class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p></details>{% endfor %}
+      <p class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+    </article>{% endfor %}
   </div>
 </section>
 
-<section class="card cv-card" id="experience"><div class="panel-heading"><h2>Experience</h2></div>
+<section class="card cv-card" id="experience" aria-labelledby="experience-title">
+  <div class="panel-heading"><div><span class="section-kicker">03 / Parcours</span><h2 id="experience-title">Expérience</h2></div></div>
   <div class="cv-body">{% for job in experience %}
-    <details class="cv-item"{% if forloop.first %} open{% endif %}><summary><strong>{{ job.role }}</strong><span class="muted small">{{ job.org }} · {{ job.period }}</span></summary>
-      <ul>{% for line in job.details %}<li>{{ line }}</li>{% endfor %}</ul></details>{% endfor %}
+    <article class="cv-item">
+      <div class="cv-item-heading"><h3>{{ job.role }}</h3><span class="cv-item-meta">{{ job.org }} · {{ job.period }}</span></div>
+      <ul>{% for line in job.details %}<li>{{ line }}</li>{% endfor %}</ul>
+    </article>{% endfor %}
   </div>
 </section>
 
-<section class="card cv-card" id="education"><div class="panel-heading"><h2>Education</h2></div>
+<section class="card cv-card" id="education" aria-labelledby="education-title">
+  <div class="panel-heading"><div><span class="section-kicker">04 / Études</span><h2 id="education-title">Formation</h2></div></div>
   <div class="cv-body">{% for item in education %}
-    <details class="cv-item"{% if forloop.first %} open{% endif %}><summary><strong>{{ item.title }}</strong><span class="muted small">{{ item.school }} · {{ item.period }}</span></summary>
-      <ul>{% for line in item.details %}<li>{{ line }}</li>{% endfor %}</ul></details>{% endfor %}
+    <article class="cv-item">
+      <div class="cv-item-heading"><h3>{{ item.title }}</h3><span class="cv-item-meta">{{ item.school }} · {{ item.period }}</span></div>
+      {% if item.details %}<ul>{% for line in item.details %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    </article>{% endfor %}
   </div>
 </section>
 
-<section class="card cv-card" id="languages"><div class="panel-heading"><h2>Languages</h2></div>
+<section class="card cv-card" id="languages" aria-labelledby="languages-title">
+  <div class="panel-heading"><div><span class="section-kicker">05 / Communication</span><h2 id="languages-title">Langues</h2></div></div>
   <div class="cv-body"><ul class="lang-list">{% for lang in languages %}<li><strong>{{ lang.name }}</strong> <span class="muted">{{ lang.level }}</span></li>{% endfor %}</ul></div>
 </section>
 {% endblock %}

@@ -8,8 +8,14 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Emmanuel Ezoua")
-        self.assertContains(response, "Skills")
+        self.assertContains(response, "Compétences")
         self.assertEqual(reverse("home"), "/")
+
+    def test_cv_sections_are_visible_without_disclosure_controls(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "SOTRA CI")
+        self.assertContains(response, "Baccalauréat Série D")
+        self.assertNotContains(response, '<details class="cv-item"')
 
     def test_home_has_no_inline_script_or_style_under_the_csp(self):
         html = self.client.get(reverse("home")).content.decode()
