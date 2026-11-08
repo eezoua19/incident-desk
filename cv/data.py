@@ -50,26 +50,25 @@ PROJECTS = [
         "name": "ÉcoleNumeriqueCI",
         "period": "2026",
         "summary": "ÉcoleNumériqueCI - Système de Gestion Scolaire (projet en cours)",
-        "details": ["À compléter."],
+        "details": [""],
         "tags": ["À compléter"],
     },
 ]
 
 EXPERIENCE = [
     {
-        "role": "À compléter — stage, job ou engagement",
-        "org": "À compléter",
-        "period": "À compléter",
-        "details": ["À compléter."],
+        "role": "Stage d'imprégnation · Support Informatique",
+        "org": "SOTRA CI",
+        "period": "Juin - Aout 2025",
+        "details": ["Assistance au support électronique et maintenance."],
     },
 ]
 
 EDUCATION = [
     {
-        "title": "À compléter — diplôme / formation en cours",
-        "school": "À compléter",
-        "period": "À compléter",
-        "details": ["Cours : sécurité des applications (projet Incident Desk)."],
+        "title": "Baccalauréat Série D",
+        "school": "Lycée Classique",
+        "period": "2023 - 2024",
     },
 ]
 
