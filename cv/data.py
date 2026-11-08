@@ -67,7 +67,7 @@ EXPERIENCE = [
 EDUCATION = [
     {
         "title": "Baccalauréat Série D",
-        "school": "Lycée Classique",
+        "school": "Lycée Classique d'Abidjan",
         "period": "2023 - 2024",
     },
 ]
