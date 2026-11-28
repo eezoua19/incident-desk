@@ -1,18 +1,22 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ profile.name }} · CV{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=2">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=3">{% endblock %}
 {% block content %}
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
   <div class="cv-hero-main">
     <p class="eyebrow">CURRICULUM VITAE</p>
-    {% if profile.photo %}<img class="cv-portrait" src="{% static profile.photo %}" alt="Photo de {{ profile.name }}">{% endif %}
-    <h1 id="cv-name">{{ profile.name }}<span class="heading-dot">.</span></h1>
-    <p class="cv-title">{{ profile.title }}</p>
+    <div class="cv-identity">
+      {% if profile.photo %}<img class="cv-portrait" src="{% static profile.photo %}" alt="Photo de {{ profile.name }}">{% endif %}
+      <div class="cv-identity-copy">
+        <h1 id="cv-name">{{ profile.name }}<span class="heading-dot">.</span></h1>
+        <p class="cv-title">{{ profile.title }}</p>
+      </div>
+    </div>
     <p class="lead cv-lead">{{ profile.tagline }}</p>
     <p class="cv-summary">{{ profile.summary }}</p>
     <div class="cv-actions">
-      {% if user.is_authenticated %}<a class="button-primary" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>
-      {% else %}<span class="small muted">Connectez-vous pour accéder à Incident Desk.</span>{% endif %}
-      <button class="button-quiet" type="button" id="print-cv">Imprimer / enregistrer en PDF</button>
+      {% if profile.email %}<a class="cv-contact-action" href="mailto:{{ profile.email }}">Me contacter <span aria-hidden="true">↗</span></a>{% endif %}
+      <button class="button-primary cv-print-button" type="button" id="print-cv">Enregistrer en PDF <span aria-hidden="true">↓</span></button>
+      {% if user.is_authenticated %}<a class="cv-app-action" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>{% endif %}
     </div>
   </div>
   <aside class="cv-contact" aria-label="Coordonnées et liens">

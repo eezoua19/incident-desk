@@ -16,6 +16,12 @@ class HomePageTests(TestCase):
         self.assertContains(response, '/static/images/profile.jpg')
         self.assertContains(response, 'alt="Photo de Aka Ange Noël Emmanuel Ezoua"')
 
+    def test_cv_highlights_contact_and_pdf_actions(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'href="mailto:ezouaemmanuel07@gmail.com"')
+        self.assertContains(response, 'class="button-primary cv-print-button"')
+        self.assertContains(response, "Enregistrer en PDF")
+
     def test_cv_sections_are_visible_without_disclosure_controls(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "SOTRA CI")
