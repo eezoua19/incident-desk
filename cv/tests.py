@@ -22,6 +22,11 @@ class HomePageTests(TestCase):
         self.assertContains(response, 'class="button-primary cv-print-button"')
         self.assertContains(response, "Enregistrer en PDF")
 
+    def test_cv_includes_reading_progress_and_skill_count_targets(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'id="cv-reading-progress"')
+        self.assertContains(response, 'class="skill-level" data-count="3"')
+
     def test_cv_sections_are_visible_without_disclosure_controls(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "SOTRA CI")

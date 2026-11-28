@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ profile.name }} · CV{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=3">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=4">{% endblock %}
 {% block content %}
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
   <div class="cv-hero-main">
@@ -31,6 +31,7 @@
 </section>
 
 <nav class="cv-tabs" aria-label="Sections du CV">
+  <progress class="cv-reading-progress" id="cv-reading-progress" max="100" value="0" aria-label="Progression dans le CV"></progress>
   <a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#languages">Langues</a>
 </nav>
 
@@ -42,7 +43,7 @@
       {% for category in skill_categories %}<button type="button" class="chip" data-filter="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}
     </div>
     <ul class="skill-grid">
-      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span>{{ skill.name }}</span><span class="skill-level" aria-label="Niveau {{ skill.level }} sur 5">{{ skill.level }}/5</span></div>
+      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span>{{ skill.name }}</span><span class="skill-level" data-count="{{ skill.level }}" aria-label="Niveau {{ skill.level }} sur 5">{{ skill.level }}/5</span></div>
         <div class="bar lvl-{{ skill.level }}" role="img" aria-label="Niveau {{ skill.level }} sur 5"><span></span></div></li>{% endfor %}
     </ul>
   </div>
@@ -84,4 +85,4 @@
   <div class="cv-body"><ul class="lang-list">{% for lang in languages %}<li><strong>{{ lang.name }}</strong> <span class="muted">{{ lang.level }}</span></li>{% endfor %}</ul></div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/cv.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/cv.js' %}?v=2" defer></script>{% endblock %}

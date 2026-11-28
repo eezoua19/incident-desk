@@ -23,7 +23,24 @@
   var printBtn = document.getElementById("print-cv");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
 
-  // 3. Highlight the current section in the tab bar and animate skill bars in.
+  // 3. Count skill levels when the skills section first enters view.
+  var skillLevels = document.querySelectorAll(".skill-level[data-count]");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animateSkillLevels() {
+    if (reducedMotion) return;
+    skillLevels.forEach(function (level) {
+      var target = Number(level.getAttribute("data-count"));
+      var start = window.performance.now();
+      function update(now) {
+        var progress = Math.min((now - start) / 650, 1);
+        level.textContent = Math.round(target * progress) + "/5";
+        if (progress < 1) window.requestAnimationFrame(update);
+      }
+      window.requestAnimationFrame(update);
+    });
+  }
+
+  // 4. Highlight the current section and animate skill bars in.
   var tabs = document.querySelectorAll(".cv-tabs a");
   var sections = [];
   tabs.forEach(function (a) {
@@ -34,7 +51,9 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        var firstEntry = !entry.target.classList.contains("in-view");
         entry.target.classList.add("in-view");
+        if (firstEntry && entry.target.id === "skills") animateSkillLevels();
         sections.forEach(function (s) {
           s.a.classList.toggle("is-current", s.el === entry.target);
         });
@@ -43,5 +62,27 @@
     sections.forEach(function (s) { io.observe(s.el); });
   } else {
     sections.forEach(function (s) { s.el.classList.add("in-view"); });
+    animateSkillLevels();
+  }
+
+  // 5. Keep the reading progress indicator in sync without updating on every scroll event.
+  var readingProgress = document.getElementById("cv-reading-progress");
+  if (readingProgress) {
+    var progressScheduled = false;
+    function updateReadingProgress() {
+      var scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+      readingProgress.value = Math.max(0, Math.min(100, progress));
+      progressScheduled = false;
+    }
+    function scheduleProgressUpdate() {
+      if (progressScheduled) return;
+      progressScheduled = true;
+      window.requestAnimationFrame(updateReadingProgress);
+    }
+    window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+    window.addEventListener("resize", scheduleProgressUpdate);
+    window.addEventListener("load", scheduleProgressUpdate);
+    scheduleProgressUpdate();
   }
 })();
