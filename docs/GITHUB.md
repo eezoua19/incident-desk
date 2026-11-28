@@ -25,6 +25,14 @@ Authenticate using GitHub's supported browser/credential-manager flow. Do not pa
 5. Open GitHub → Actions → starter-tests. Confirm both jobs run and read their logs. The included workflow is a test baseline, not yet a complete security pipeline.
 6. For each milestone create a branch, commit small changes, push, open a pull request, review checks, and merge through the course's agreed process. Do not fabricate screenshots when an external run is pending.
 
-Use your own Hobby account and repository for Vercel. Hobby Git deployment has ownership/commit-author and private-organization constraints; confirm your course setup against current documentation. Pair discussion is fine, but avoid assuming a paid shared deployment team.
+Use your own Hobby account and repository for Vercel. Hobby Git deployment has ownership/commit-author and private-organization constraints; confirm your course setup against current documentation. The commit author must have contributing access to the Vercel project. Before pushing, make sure Git uses an email linked to the same GitHub account that owns the Vercel project:
+
+```bash
+git config user.name "Your GitHub name"
+git config user.email "your-verified-github-email@example.com"
+git log -1 --format="%an <%ae>"
+```
+
+Pair discussion is fine, but avoid assuming a paid shared deployment team.
 
 Reference: https://vercel.com/docs/git
