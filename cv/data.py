@@ -13,6 +13,7 @@ PROFILE = {
         "Étudiant en Systèmes Informatiques et Logiciels, passionné par le développement web sécurisé et les solutions logicielles."
     ),
 
+    "photo": "images/profile.jpg",
     "location": "Abidjan, Côte d'Ivoire",
     "github": "https://github.com/eezoua19",
     # Laisser vide pour ne rien afficher. Ne pas publier de téléphone/adresse privés.
@@ -50,8 +51,8 @@ PROJECTS = [
         "name": "ÉcoleNumeriqueCI",
         "period": "2026",
         "summary": "ÉcoleNumériqueCI - Système de Gestion Scolaire (projet en cours)",
-        "details": [""],
-        "tags": ["À compléter"],
+        "details": ["Développement d'une application web pour la gestion scolaire."],
+        "tags": ["HTML,CSS"],
     },
 ]
 

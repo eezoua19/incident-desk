@@ -11,6 +11,11 @@ class HomePageTests(TestCase):
         self.assertContains(response, "Compétences")
         self.assertEqual(reverse("home"), "/")
 
+    def test_cv_shows_the_profile_photo(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, '/static/images/profile.jpg')
+        self.assertContains(response, 'alt="Photo de Aka Ange Noël Emmanuel Ezoua"')
+
     def test_cv_sections_are_visible_without_disclosure_controls(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "SOTRA CI")

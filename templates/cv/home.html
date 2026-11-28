@@ -4,6 +4,7 @@
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
   <div class="cv-hero-main">
     <p class="eyebrow">CURRICULUM VITAE</p>
+    {% if profile.photo %}<img class="cv-portrait" src="{% static profile.photo %}" alt="Photo de {{ profile.name }}">{% endif %}
     <h1 id="cv-name">{{ profile.name }}<span class="heading-dot">.</span></h1>
     <p class="cv-title">{{ profile.title }}</p>
     <p class="lead cv-lead">{{ profile.tagline }}</p>
