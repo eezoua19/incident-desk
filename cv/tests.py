@@ -38,6 +38,9 @@ class HomePageTests(TestCase):
         self.assertContains(response, "tests SQLite/PostgreSQL")
         self.assertContains(response, "ÉcoleNumériqueCI")
         self.assertContains(response, "CoopAgri")
+        self.assertContains(response, "Conception en cours")
+        self.assertContains(response, 'href="https://github.com/eezoua19/CoopAgri.github.io"')
+        self.assertContains(response, 'href="https://eezoua19.github.io/CoopAgri.github.io/"')
         self.assertNotContains(response, "À compléter")
         self.assertNotContains(response, "<li></li>")
 

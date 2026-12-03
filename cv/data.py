@@ -73,9 +73,13 @@ PROJECTS = [
     {
         "name": "CoopAgri",
         "period": "Projet académique",
-        "summary": "Conception d’une plateforme de gestion pour des coopératives agricoles.",
+        "summary": "Conception en cours d’une plateforme de gestion pour des coopératives agricoles.",
         "details": ["Technologies : HTML, CSS, JavaScript et Java."],
         "tags": ["HTML / CSS", "JavaScript", "Java"],
+        "links": [
+            {"label": "Code source", "url": "https://github.com/eezoua19/CoopAgri.github.io"},
+            {"label": "Version en ligne", "url": "https://eezoua19.github.io/CoopAgri.github.io/"},
+        ],
     },
 ]
 
