@@ -81,6 +81,25 @@ PROJECTS = [
             {"label": "Version en ligne", "url": "https://eezoua19.github.io/CoopAgri.github.io/"},
         ],
     },
+    {
+        "name": "Beach UJA",
+        "period": "Projet personnel · 2026",
+        "summary": (
+            "Plateforme web d’inscription et de gestion des billets pour un événement, "
+            "avec paiement en ligne et contrôle des entrées par QR code."
+        ),
+        "details": [
+            "Choix du nombre de places, calcul automatique du montant et redirection vers Fineopay.",
+            "Génération d’un QR code distinct par place et envoi des billets par courriel après validation du paiement.",
+            "Espace d’administration pour suivre les réservations et valider les billets par scan caméra ou saisie manuelle.",
+            "Technologies : HTML, CSS et JavaScript; intégrations Google Apps Script, Google Sheets et EmailJS.",
+        ],
+        "tags": ["HTML / CSS", "JavaScript", "Paiement en ligne", "QR Code"],
+        "links": [
+            {"label": "Code source", "url": "https://github.com/eezoua19/beach-uja.github.io"},
+            {"label": "Version en ligne", "url": "https://eezoua19.github.io/beach-uja.github.io/"},
+        ],
+    },
 ]
 
 EXPERIENCE = [

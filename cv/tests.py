@@ -41,6 +41,12 @@ class HomePageTests(TestCase):
         self.assertContains(response, "Conception en cours")
         self.assertContains(response, 'href="https://github.com/eezoua19/CoopAgri.github.io"')
         self.assertContains(response, 'href="https://eezoua19.github.io/CoopAgri.github.io/"')
+        self.assertContains(response, "Beach UJA")
+        self.assertContains(response, "redirection vers Fineopay")
+        self.assertContains(response, "QR code distinct par place")
+        self.assertContains(response, "valider les billets par scan caméra")
+        self.assertContains(response, 'href="https://github.com/eezoua19/beach-uja.github.io"')
+        self.assertContains(response, 'href="https://eezoua19.github.io/beach-uja.github.io/"')
         self.assertNotContains(response, "À compléter")
         self.assertNotContains(response, "<li></li>")
 
