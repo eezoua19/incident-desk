@@ -15,8 +15,16 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, '/static/images/profile.jpg')
         self.assertContains(response, 'alt="Photo de Aka Ange Noël Emmanuel Ezoua"')
-        self.assertContains(response, 'class="cv-tech-visual" aria-hidden="true"')
-        self.assertContains(response, "GÉNIE INFORMATIQUE · LOGICIELS")
+        self.assertContains(response, 'class="cv-tech-visual" id="cv-tech-visual" aria-hidden="true"')
+        self.assertContains(response, "LOGICIELS · DONNÉES · SYSTÈMES")
+        self.assertContains(response, 'id="cv-tech-canvas"')
+        self.assertContains(response, 'class="cv-tech-fallback"')
+
+    def test_cv_has_a_contact_conclusion_and_return_to_top_control(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'id="contact"')
+        self.assertContains(response, 'id="cv-back-to-top"')
+        self.assertContains(response, 'aria-label="Retour en haut"')
 
     def test_cv_is_localized_and_has_social_metadata(self):
         response = self.client.get(reverse("home"))
@@ -66,6 +74,32 @@ class HomePageTests(TestCase):
         self.assertContains(response, 'id="cv-reading-progress"')
         self.assertContains(response, 'href="#certifications"')
         self.assertContains(response, 'href="#extras"')
+
+    def test_cv_print_action_and_sections_follow_professional_order(self):
+        response = self.client.get(reverse("home"))
+        html = response.content.decode()
+        self.assertContains(response, 'id="cv-print-button" type="button"')
+        self.assertContains(response, "Imprimer mon CV")
+        section_links = [
+            'href="#profile"',
+            'href="#skills"',
+            'href="#experience"',
+            'href="#education"',
+            'href="#projects"',
+            'href="#certifications"',
+            'href="#languages"',
+            'href="#extras"',
+            'href="#contact"',
+        ]
+        link_positions = [html.index(link) for link in section_links]
+        self.assertEqual(link_positions, sorted(link_positions))
+        section_positions = [html.index('id="' + section + '"') for section in (
+            "profile", "skills", "experience", "education", "projects",
+            "certifications", "languages", "extras", "contact",
+        )]
+        self.assertEqual(section_positions, sorted(section_positions))
+        self.assertContains(response, "Profil professionnel")
+        self.assertContains(response, "Certifications et formations complémentaires")
 
     def test_cv_sections_are_visible_without_disclosure_controls(self):
         response = self.client.get(reverse("home"))

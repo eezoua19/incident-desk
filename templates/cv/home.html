@@ -21,7 +21,7 @@
 <meta property="og:url" content="{{ request.build_absolute_uri }}">
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static profile.photo %}">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=9">
+<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=13">
 {% endblock %}
 {% block content %}
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
@@ -35,19 +35,30 @@
       </div>
     </div>
     <p class="lead cv-lead">{{ profile.tagline }}</p>
-    <p class="cv-summary">{{ profile.summary }}</p>
     <div class="cv-actions">
       {% if profile.email %}<a class="cv-contact-action" href="mailto:{{ profile.email }}">Me contacter <span aria-hidden="true">↗</span></a>{% endif %}
       <a class="button-primary cv-download-button" href="{% static 'documents/CV_Ezoua_Emmanuel.pdf' %}" download="CV_Ezoua_Emmanuel.pdf">Télécharger mon CV au format PDF <span aria-hidden="true">↓</span></a>
+      <button class="cv-contact-action cv-print-button" id="cv-print-button" type="button">Imprimer mon CV</button>
       {% if user.is_authenticated %}<a class="cv-app-action" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>{% endif %}
     </div>
   </div>
-  <div class="cv-tech-visual" aria-hidden="true">
+  <div class="cv-tech-visual" id="cv-tech-visual" aria-hidden="true">
+    <canvas class="cv-tech-canvas" id="cv-tech-canvas"></canvas>
+    <svg class="cv-tech-fallback" viewBox="0 0 180 180" focusable="false">
+      <circle class="cv-orb-shell" cx="90" cy="90" r="52"></circle>
+      <ellipse class="cv-orb-line" cx="90" cy="90" rx="52" ry="20"></ellipse>
+      <ellipse class="cv-orb-line" cx="90" cy="90" rx="23" ry="52"></ellipse>
+      <path class="cv-orb-line" d="M47 61c25 15 61 15 86 0M38 90h104M47 119c25-15 61-15 86 0"></path>
+      <circle class="cv-orb-node" cx="90" cy="38" r="3"></circle>
+      <circle class="cv-orb-node" cx="39" cy="90" r="3"></circle>
+      <circle class="cv-orb-node" cx="141" cy="90" r="3"></circle>
+      <circle class="cv-orb-node" cx="90" cy="142" r="3"></circle>
+      <circle class="cv-orb-node" cx="53" cy="57" r="2"></circle>
+      <circle class="cv-orb-node" cx="127" cy="123" r="2"></circle>
+    </svg>
     <span class="cv-tech-label cv-tech-label-code">CODE</span>
     <span class="cv-tech-label cv-tech-label-data">DATA</span>
     <span class="cv-tech-label cv-tech-label-systems">SYSTÈMES</span>
-    <div class="cv-tech-orbit cv-tech-orbit-one"></div>
-    <div class="cv-tech-orbit cv-tech-orbit-two"></div>
     <div class="cv-tech-cube">
       <span class="cv-tech-face cv-tech-face-front">&lt;/&gt;</span>
       <span class="cv-tech-face cv-tech-face-back">{ }</span>
@@ -56,7 +67,7 @@
       <span class="cv-tech-face cv-tech-face-top">01</span>
       <span class="cv-tech-face cv-tech-face-bottom">JS</span>
     </div>
-    <p class="cv-tech-caption">GÉNIE INFORMATIQUE · LOGICIELS</p>
+    <p class="cv-tech-caption">LOGICIELS · DONNÉES · SYSTÈMES</p>
   </div>
   <aside class="cv-contact" aria-label="Coordonnées et liens">
     <h2 class="cv-contact-title">Coordonnées</h2>
@@ -71,11 +82,16 @@
 
 <nav class="cv-tabs" aria-label="Sections du CV">
   <progress class="cv-reading-progress" id="cv-reading-progress" max="100" value="0" aria-label="Progression dans le CV"></progress>
-  <a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#certifications">Certifications</a><a href="#languages">Langues</a><a href="#extras">Atouts</a>
+  <a href="#profile">Profil</a><a href="#skills">Compétences</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#projects">Projets</a><a href="#certifications">Certifications</a><a href="#languages">Langues</a><a href="#extras">Atouts</a><a href="#contact">Contact</a>
 </nav>
 
+<section class="card cv-card" id="profile" aria-labelledby="profile-title">
+  <div class="panel-heading"><div><span class="section-kicker">01 / Profil</span><h2 id="profile-title">Profil professionnel</h2></div></div>
+  <div class="cv-body"><p class="cv-profile-copy">{{ profile.summary }}</p></div>
+</section>
+
 <section class="card cv-card" id="skills" aria-labelledby="skills-title">
-  <div class="panel-heading"><div><span class="section-kicker">01 / Expertise</span><h2 id="skills-title">Compétences informatiques</h2></div><span class="small muted">Filtrer par domaine</span></div>
+  <div class="panel-heading"><div><span class="section-kicker">02 / Expertise</span><h2 id="skills-title">Compétences informatiques</h2></div><span class="small muted">Filtrer par domaine</span></div>
   <div class="cv-body">
     <div class="chip-row" role="group" aria-label="Filtrer les compétences">
       <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Toutes</button>
@@ -88,8 +104,28 @@
   </div>
 </section>
 
+<section class="card cv-card" id="experience" aria-labelledby="experience-title">
+  <div class="panel-heading"><div><span class="section-kicker">03 / Parcours</span><h2 id="experience-title">Expériences professionnelles</h2></div></div>
+  <div class="cv-body">{% for job in experience %}
+    <article class="cv-item">
+      <div class="cv-item-heading"><h3>{{ job.role }}</h3><span class="cv-item-meta">{{ job.org }} · {{ job.period }}</span></div>
+      <ul>{% for line in job.details %}<li>{{ line }}</li>{% endfor %}</ul>
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section class="card cv-card" id="education" aria-labelledby="education-title">
+  <div class="panel-heading"><div><span class="section-kicker">04 / Études</span><h2 id="education-title">Formation académique</h2></div></div>
+  <div class="cv-body">{% for item in education %}
+    <article class="cv-item">
+      <div class="cv-item-heading"><h3>{{ item.title }}</h3><span class="cv-item-meta">{{ item.school }} · {{ item.period }}</span></div>
+      {% if item.details %}<ul>{% for line in item.details %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    </article>{% endfor %}
+  </div>
+</section>
+
 <section class="card cv-card" id="projects" aria-labelledby="projects-title">
-  <div class="panel-heading"><div><span class="section-kicker">02 / Réalisations</span><h2 id="projects-title">Projets</h2></div></div>
+  <div class="panel-heading"><div><span class="section-kicker">05 / Réalisations</span><h2 id="projects-title">Projets</h2></div></div>
   <div class="cv-body">{% for project in projects %}
     <article class="cv-item">
       <div class="cv-item-heading"><h3>{{ project.name }}</h3><span class="cv-item-meta">{{ project.period }}</span></div>
@@ -102,44 +138,39 @@
   </div>
 </section>
 
-<section class="card cv-card" id="experience" aria-labelledby="experience-title">
-  <div class="panel-heading"><div><span class="section-kicker">03 / Parcours</span><h2 id="experience-title">Expérience</h2></div></div>
-  <div class="cv-body">{% for job in experience %}
-    <article class="cv-item">
-      <div class="cv-item-heading"><h3>{{ job.role }}</h3><span class="cv-item-meta">{{ job.org }} · {{ job.period }}</span></div>
-      <ul>{% for line in job.details %}<li>{{ line }}</li>{% endfor %}</ul>
-    </article>{% endfor %}
-  </div>
-</section>
-
-<section class="card cv-card" id="education" aria-labelledby="education-title">
-  <div class="panel-heading"><div><span class="section-kicker">04 / Études</span><h2 id="education-title">Formation</h2></div></div>
-  <div class="cv-body">{% for item in education %}
-    <article class="cv-item">
-      <div class="cv-item-heading"><h3>{{ item.title }}</h3><span class="cv-item-meta">{{ item.school }} · {{ item.period }}</span></div>
-      {% if item.details %}<ul>{% for line in item.details %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
-    </article>{% endfor %}
-  </div>
-</section>
-
 <section class="card cv-card" id="certifications" aria-labelledby="certifications-title">
-  <div class="panel-heading"><div><span class="section-kicker">05 / Certifications</span><h2 id="certifications-title">Certifications</h2></div></div>
+  <div class="panel-heading"><div><span class="section-kicker">06 / Certifications</span><h2 id="certifications-title">Certifications et formations complémentaires</h2></div></div>
   <div class="cv-body"><ul class="certification-list">{% for item in certifications %}
     <li class="certification-item"><div><h3>{{ item.name }}</h3><span class="certification-issuer">{{ item.issuer }}</span></div><span class="cv-item-meta">{{ item.period }}</span></li>
   {% endfor %}</ul></div>
 </section>
 
 <section class="card cv-card" id="languages" aria-labelledby="languages-title">
-  <div class="panel-heading"><div><span class="section-kicker">06 / Communication</span><h2 id="languages-title">Langues</h2></div></div>
+  <div class="panel-heading"><div><span class="section-kicker">07 / Communication</span><h2 id="languages-title">Langues</h2></div></div>
   <div class="cv-body"><ul class="lang-list">{% for lang in languages %}<li><strong>{{ lang.name }}</strong> <span class="muted">{{ lang.level }}</span></li>{% endfor %}</ul></div>
 </section>
 
 <section class="card cv-card" id="extras" aria-labelledby="extras-title">
-  <div class="panel-heading"><div><span class="section-kicker">07 / Profil</span><h2 id="extras-title">Atouts et centres d’intérêt</h2></div></div>
+  <div class="panel-heading"><div><span class="section-kicker">08 / Compléments</span><h2 id="extras-title">Atouts et centres d’intérêt</h2></div></div>
   <div class="cv-body cv-extras-grid">
     <div><h3>Atouts personnels</h3><ul class="cv-tag-list">{% for item in soft_skills %}<li>{{ item }}</li>{% endfor %}</ul></div>
     <div><h3>Centres d’intérêt</h3><ul class="cv-tag-list">{% for item in interests %}<li>{{ item }}</li>{% endfor %}</ul></div>
   </div>
 </section>
+
+<section class="card cv-card cv-contact-section" id="contact" aria-labelledby="cv-contact-title">
+  <div class="panel-heading"><div><span class="section-kicker">09 / Contact</span><h2 id="cv-contact-title">Échangeons sur vos projets</h2></div></div>
+  <div class="cv-body cv-contact-cta">
+    <p>Pour parler d’un projet, d’une opportunité ou d’une collaboration, vous pouvez me joindre par e-mail ou consulter mes profils professionnels.</p>
+    <div class="cv-contact-cta-links">
+      {% if profile.email %}<a class="button-primary" href="mailto:{{ profile.email }}">Me contacter par e-mail <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if profile.linkedin %}<a href="{{ profile.linkedin }}" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if profile.github %}<a href="{{ profile.github }}" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    <p class="cv-contact-location">{{ profile.location }}</p>
+  </div>
+</section>
+
+<button class="cv-back-to-top" id="cv-back-to-top" type="button" aria-label="Retour en haut" hidden><span aria-hidden="true">↑</span></button>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/cv.js' %}?v=3" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/cv.js' %}?v=6" defer></script>{% endblock %}
