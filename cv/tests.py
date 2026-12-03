@@ -21,7 +21,7 @@ class HomePageTests(TestCase):
         self.assertContains(response, 'href="mailto:ezouaemmanuel07@gmail.com"')
         self.assertContains(response, 'href="/static/documents/CV_Ezoua_Emmanuel.pdf" download="CV_Ezoua_Emmanuel.pdf"')
         self.assertContains(response, 'class="button-primary cv-print-button"')
-        self.assertContains(response, "Enregistrer en PDF")
+        self.assertContains(response, "Télécharger mon CV au format PDF")
 
     def test_cv_includes_reading_progress_and_skill_count_targets(self):
         response = self.client.get(reverse("home"))
