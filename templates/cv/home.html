@@ -21,7 +21,7 @@
 <meta property="og:url" content="{{ request.build_absolute_uri }}">
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static profile.photo %}">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=6">
+<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=7">
 {% endblock %}
 {% block content %}
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
@@ -41,6 +41,22 @@
       <a class="button-primary cv-download-button" href="{% static 'documents/CV_Ezoua_Emmanuel.pdf' %}" download="CV_Ezoua_Emmanuel.pdf">Télécharger mon CV au format PDF <span aria-hidden="true">↓</span></a>
       {% if user.is_authenticated %}<a class="cv-app-action" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>{% endif %}
     </div>
+  </div>
+  <div class="cv-tech-visual" aria-hidden="true">
+    <span class="cv-tech-label cv-tech-label-code">CODE</span>
+    <span class="cv-tech-label cv-tech-label-data">DATA</span>
+    <span class="cv-tech-label cv-tech-label-systems">SYSTÈMES</span>
+    <div class="cv-tech-orbit cv-tech-orbit-one"></div>
+    <div class="cv-tech-orbit cv-tech-orbit-two"></div>
+    <div class="cv-tech-cube">
+      <span class="cv-tech-face cv-tech-face-front">&lt;/&gt;</span>
+      <span class="cv-tech-face cv-tech-face-back">{ }</span>
+      <span class="cv-tech-face cv-tech-face-right">DB</span>
+      <span class="cv-tech-face cv-tech-face-left">CPU</span>
+      <span class="cv-tech-face cv-tech-face-top">01</span>
+      <span class="cv-tech-face cv-tech-face-bottom">JS</span>
+    </div>
+    <p class="cv-tech-caption">GÉNIE INFORMATIQUE · LOGICIELS</p>
   </div>
   <aside class="cv-contact" aria-label="Coordonnées et liens">
     <h2 class="cv-contact-title">Coordonnées</h2>

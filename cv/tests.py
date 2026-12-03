@@ -15,6 +15,8 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, '/static/images/profile.jpg')
         self.assertContains(response, 'alt="Photo de Aka Ange Noël Emmanuel Ezoua"')
+        self.assertContains(response, 'class="cv-tech-visual" aria-hidden="true"')
+        self.assertContains(response, "GÉNIE INFORMATIQUE · LOGICIELS")
 
     def test_cv_is_localized_and_has_social_metadata(self):
         response = self.client.get(reverse("home"))
@@ -33,6 +35,8 @@ class HomePageTests(TestCase):
 
     def test_cv_projects_have_evidence_links_and_no_placeholder_entry(self):
         response = self.client.get(reverse("home"))
+        html = response.content.decode()
+        self.assertLess(html.index("Beach UJA"), html.index("ÉcoleNumériqueCI"))
         self.assertContains(response, 'href="https://github.com/eezoua19/incident-desk"')
         self.assertContains(response, 'href="https://ezouaemmanuel.vercel.app/"')
         self.assertContains(response, "tests SQLite/PostgreSQL")
