@@ -2,7 +2,7 @@
 
 PROFILE = {
     "name": "Aka Ange Noël Emmanuel Ezoua",
-    "title": "Licence 2 en Génie Informatique · Systèmes Informatiques et Logiciels",
+    "title": "Licence 3 en Génie Informatique · Systèmes Informatiques et Logiciels",
     "tagline": "À la recherche d’un stage en développement d’applications.",
     "summary": (
         "Passionné par le développement web et fort d’une expérience en support technique, je souhaite mettre mes compétences à profit tout en consolidant mon savoir-faire au sein d’une équipe professionnelle."
@@ -59,7 +59,6 @@ PROJECTS = [
         ],
         "tags": ["Django", "PostgreSQL", "CI/CD", "Sécurité"],
         "links": [
-            {"label": "Code source", "url": "https://github.com/eezoua19/incident-desk"},
             {"label": "Version en ligne", "url": "https://ezouaemmanuel.vercel.app/"},
         ],
     },
@@ -78,7 +77,6 @@ PROJECTS = [
         ],
         "tags": ["HTML / CSS", "JavaScript", "Paiement en ligne", "QR Code"],
         "links": [
-            {"label": "Code source", "url": "https://github.com/eezoua19/beach-uja.github.io"},
             {"label": "Version en ligne", "url": "https://eezoua19.github.io/beach-uja.github.io/"},
         ],
     },
@@ -96,7 +94,6 @@ PROJECTS = [
         "details": ["Technologies : HTML, CSS, JavaScript et Java."],
         "tags": ["HTML / CSS", "JavaScript", "Java"],
         "links": [
-            {"label": "Code source", "url": "https://github.com/eezoua19/CoopAgri.github.io"},
             {"label": "Version en ligne", "url": "https://eezoua19.github.io/CoopAgri.github.io/"},
         ],
     },
@@ -116,7 +113,7 @@ EXPERIENCE = [
 
 EDUCATION = [
     {
-        "title": "Licence 2 en Génie Informatique · option Systèmes Informatiques et Logiciels",
+        "title": "Licence 3 en Génie Informatique · option Systèmes Informatiques et Logiciels",
         "school": "Université Jésuite d’Abidjan, Abidjan, Côte d’Ivoire",
         "period": "2025 – 2026",
     },
