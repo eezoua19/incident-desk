@@ -15,6 +15,9 @@ class HomeView(TemplateView):
             projects=data.PROJECTS,
             experience=data.EXPERIENCE,
             education=data.EDUCATION,
+            certifications=data.CERTIFICATIONS,
+            soft_skills=data.SOFT_SKILLS,
+            interests=data.INTERESTS,
             languages=data.LANGUAGES,
         )
         return context

@@ -8,7 +8,7 @@ The supplied version is a safe, small foundation. Add behavior with tests instea
 | 2 | Severity and status fields, explicit form fields, choices and migrations | Validation/negative tests, reviewed migration, allowed state transitions |
 | 3 | Analyst assignment and server-side role policy | Reporter/analyst/admin access matrix; other-owner/unassigned/function denial tests |
 | 4 | Plain-text comments and application audit events; review login backoff | Stored-XSS-shaped text stays inert, CSRF/session evidence, no secrets in logs |
-| 5 | SAST, dependency audit, secret scan, isolated authenticated DAST | Real finding/triage/fix, regression test, scoped scan report and SBOM |
+| 5 | Triage and tune SAST, dependency audit, secret scan, and isolated authenticated DAST | Real finding/triage/fix, regression test, scoped scan report and SBOM |
 | 6 | Release policy, deployment verification, operations/report | Failing candidate withheld, passing release, rollback exercise, revised threat model |
 
 For five weeks combine the final verification/report week with week 5 and omit custom account-management screens or other extensions. Budget independent work outside the weekly two-hour class; this is not six small classroom-only labs.
@@ -23,7 +23,7 @@ For five weeks combine the final verification/report week with week 5 and omit c
 
 ## Pipeline extension
 
-The existing workflow runs behavioral tests on SQLite and PostgreSQL. Students add SAST (Semgrep or a justified equivalent), dependency and secret scanning, then a DAST job that starts a temporary app/database, creates synthetic scan identities, waits for readiness and scopes ZAP to that app. Verify it reaches authenticated pages, not just the login form. Do not actively scan arbitrary public targets or production data.
+The existing workflow runs behavioral tests on SQLite and PostgreSQL, Bandit SAST, pip-audit, detect-secrets, and an OWASP ZAP baseline scan against a temporary app. Students should triage findings, improve the scan's authenticated coverage with synthetic identities, and verify that checks enforce the intended release process. Do not actively scan arbitrary public targets or production data.
 
 Require a real security finding or regression to fail; fix its root cause without disabling the check. Use branch/release controls available to your accounts and document the true production gate. Automatic Vercel deployment may precede a completed Actions run.
 

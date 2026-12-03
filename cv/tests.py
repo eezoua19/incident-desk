@@ -16,23 +16,58 @@ class HomePageTests(TestCase):
         self.assertContains(response, '/static/images/profile.jpg')
         self.assertContains(response, 'alt="Photo de Aka Ange Noël Emmanuel Ezoua"')
 
+    def test_cv_is_localized_and_has_social_metadata(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, '<html lang="fr">')
+        self.assertContains(response, 'property="og:title"')
+        self.assertContains(response, 'property="og:image"')
+        self.assertContains(response, "Emmanuel Ezoua")
+        self.assertContains(response, "Espace Incident Desk")
+
     def test_cv_highlights_contact_and_pdf_actions(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, 'href="mailto:ezouaemmanuel07@gmail.com"')
         self.assertContains(response, 'href="/static/documents/CV_Ezoua_Emmanuel.pdf" download="CV_Ezoua_Emmanuel.pdf"')
-        self.assertContains(response, 'class="button-primary cv-print-button"')
+        self.assertContains(response, 'class="button-primary cv-download-button"')
         self.assertContains(response, "Télécharger mon CV au format PDF")
 
-    def test_cv_includes_reading_progress_and_skill_count_targets(self):
+    def test_cv_projects_have_evidence_links_and_no_placeholder_entry(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'href="https://github.com/eezoua19/incident-desk"')
+        self.assertContains(response, 'href="https://ezouaemmanuel.vercel.app/"')
+        self.assertContains(response, "tests SQLite/PostgreSQL")
+        self.assertContains(response, "ÉcoleNumériqueCI")
+        self.assertContains(response, "CoopAgri")
+        self.assertNotContains(response, "À compléter")
+        self.assertNotContains(response, "<li></li>")
+
+    def test_cv_uses_skills_from_source_and_announces_filter_results(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, 'id="skill-filter-status" role="status" aria-live="polite"')
+        self.assertContains(response, 'data-filter="Programmation"')
+        self.assertContains(response, "Tailwind CSS")
+        self.assertContains(response, "Maintenance matérielle")
+
+    def test_cv_includes_reading_progress_and_section_navigation(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, 'id="cv-reading-progress"')
-        self.assertContains(response, 'class="skill-level" data-count="3"')
+        self.assertContains(response, 'href="#certifications"')
+        self.assertContains(response, 'href="#extras"')
 
     def test_cv_sections_are_visible_without_disclosure_controls(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "SOTRA CI")
         self.assertContains(response, "Baccalauréat Série D")
+        self.assertContains(response, "Licence 2 en Génie Informatique")
+        self.assertContains(response, "Université Jésuite d’Abidjan")
         self.assertNotContains(response, '<details class="cv-item"')
+
+    def test_cv_shows_certifications_soft_skills_and_interests(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "Model Context Protocol: Advanced Topics")
+        self.assertContains(response, "Anthropic")
+        self.assertContains(response, "Sens de l’organisation")
+        self.assertContains(response, "Infographie")
 
     def test_home_has_no_inline_script_or_style_under_the_csp(self):
         html = self.client.get(reverse("home")).content.decode()
@@ -50,7 +85,7 @@ class HomePageTests(TestCase):
         user = get_user_model().objects.create_user(username="menu", password="test-password-only")
         self.client.force_login(user)
         html = self.client.get(reverse("home")).content.decode()
-        self.assertIn("Log out", html)
+        self.assertIn("Déconnexion", html)
         self.assertNotIn('id="menu_password"', html)
 
     def test_menu_login_redirects_to_incidents(self):

@@ -1,5 +1,28 @@
 {% extends 'base.html' %}{% load static %}{% block title %}{{ profile.name }} · CV{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=4">{% endblock %}
+{% block document_language %}fr{% endblock %}
+{% block meta_description %}Portfolio d'{{ profile.name }} : parcours, projets, compétences et coordonnées à Abidjan.{% endblock %}
+{% block skip_to_content %}Aller au contenu{% endblock %}
+{% block brand_mark %}E.{% endblock %}
+{% block brand_label %}Emmanuel Ezoua{% endblock %}
+{% block main_nav_label %}Navigation principale{% endblock %}
+{% block home_nav_label %}Portfolio{% endblock %}
+{% block incidents_nav_label %}Incident Desk{% endblock %}
+{% block logout_label %}Déconnexion{% endblock %}
+{% block login_summary %}Espace Incident Desk{% endblock %}
+{% block login_username_label %}Nom d'utilisateur{% endblock %}
+{% block login_password_label %}Mot de passe{% endblock %}
+{% block login_submit_label %}Se connecter{% endblock %}
+{% block footer_brand %}Emmanuel Ezoua{% endblock %}
+{% block footer_note %}Portfolio professionnel · Abidjan, Côte d'Ivoire{% endblock %}
+{% block head %}
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ profile.name }} · Portfolio">
+<meta property="og:description" content="Parcours, projets, compétences et coordonnées à Abidjan.">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static profile.photo %}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{% static 'css/cv.css' %}?v=6">
+{% endblock %}
 {% block content %}
 <section class="cv-hero" id="top" aria-labelledby="cv-name">
   <div class="cv-hero-main">
@@ -15,7 +38,7 @@
     <p class="cv-summary">{{ profile.summary }}</p>
     <div class="cv-actions">
       {% if profile.email %}<a class="cv-contact-action" href="mailto:{{ profile.email }}">Me contacter <span aria-hidden="true">↗</span></a>{% endif %}
-      <a class="button-primary cv-print-button" href="{% static 'documents/CV_Ezoua_Emmanuel.pdf' %}" download="CV_Ezoua_Emmanuel.pdf">Télécharger mon CV au format PDF <span aria-hidden="true">↓</span></a>
+      <a class="button-primary cv-download-button" href="{% static 'documents/CV_Ezoua_Emmanuel.pdf' %}" download="CV_Ezoua_Emmanuel.pdf">Télécharger mon CV au format PDF <span aria-hidden="true">↓</span></a>
       {% if user.is_authenticated %}<a class="cv-app-action" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>{% endif %}
     </div>
   </div>
@@ -32,19 +55,19 @@
 
 <nav class="cv-tabs" aria-label="Sections du CV">
   <progress class="cv-reading-progress" id="cv-reading-progress" max="100" value="0" aria-label="Progression dans le CV"></progress>
-  <a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#languages">Langues</a>
+  <a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#experience">Expérience</a><a href="#education">Formation</a><a href="#certifications">Certifications</a><a href="#languages">Langues</a><a href="#extras">Atouts</a>
 </nav>
 
 <section class="card cv-card" id="skills" aria-labelledby="skills-title">
-  <div class="panel-heading"><div><span class="section-kicker">01 / Expertise</span><h2 id="skills-title">Compétences</h2></div><span class="small muted">Filtrer par domaine</span></div>
+  <div class="panel-heading"><div><span class="section-kicker">01 / Expertise</span><h2 id="skills-title">Compétences informatiques</h2></div><span class="small muted">Filtrer par domaine</span></div>
   <div class="cv-body">
     <div class="chip-row" role="group" aria-label="Filtrer les compétences">
       <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Toutes</button>
       {% for category in skill_categories %}<button type="button" class="chip" data-filter="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}
     </div>
+    <p class="skill-filter-status sr-only" id="skill-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <ul class="skill-grid">
-      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span>{{ skill.name }}</span><span class="skill-level" data-count="{{ skill.level }}" aria-label="Niveau {{ skill.level }} sur 5">{{ skill.level }}/5</span></div>
-        <div class="bar lvl-{{ skill.level }}" role="img" aria-label="Niveau {{ skill.level }} sur 5"><span></span></div></li>{% endfor %}
+      {% for skill in skills %}<li class="skill" data-category="{{ skill.category }}"><div class="skill-head"><span class="skill-name">{{ skill.name }}</span><span class="skill-category">{{ skill.category }}</span></div></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -56,6 +79,9 @@
       <div class="cv-item-heading"><h3>{{ project.name }}</h3><span class="cv-item-meta">{{ project.period }}</span></div>
       <p>{{ project.summary }}</p><ul>{% for line in project.details %}<li>{{ line }}</li>{% endfor %}</ul>
       <p class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+      {% if project.links %}<nav class="cv-project-links" aria-label="Liens pour {{ project.name }}">{% for link in project.links %}
+        <a class="cv-project-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }} <span aria-hidden="true">↗</span></a>
+      {% endfor %}</nav>{% endif %}
     </article>{% endfor %}
   </div>
 </section>
@@ -80,9 +106,24 @@
   </div>
 </section>
 
+<section class="card cv-card" id="certifications" aria-labelledby="certifications-title">
+  <div class="panel-heading"><div><span class="section-kicker">05 / Certifications</span><h2 id="certifications-title">Certifications</h2></div></div>
+  <div class="cv-body"><ul class="certification-list">{% for item in certifications %}
+    <li class="certification-item"><div><h3>{{ item.name }}</h3><span class="certification-issuer">{{ item.issuer }}</span></div><span class="cv-item-meta">{{ item.period }}</span></li>
+  {% endfor %}</ul></div>
+</section>
+
 <section class="card cv-card" id="languages" aria-labelledby="languages-title">
-  <div class="panel-heading"><div><span class="section-kicker">05 / Communication</span><h2 id="languages-title">Langues</h2></div></div>
+  <div class="panel-heading"><div><span class="section-kicker">06 / Communication</span><h2 id="languages-title">Langues</h2></div></div>
   <div class="cv-body"><ul class="lang-list">{% for lang in languages %}<li><strong>{{ lang.name }}</strong> <span class="muted">{{ lang.level }}</span></li>{% endfor %}</ul></div>
 </section>
+
+<section class="card cv-card" id="extras" aria-labelledby="extras-title">
+  <div class="panel-heading"><div><span class="section-kicker">07 / Profil</span><h2 id="extras-title">Atouts et centres d’intérêt</h2></div></div>
+  <div class="cv-body cv-extras-grid">
+    <div><h3>Atouts personnels</h3><ul class="cv-tag-list">{% for item in soft_skills %}<li>{{ item }}</li>{% endfor %}</ul></div>
+    <div><h3>Centres d’intérêt</h3><ul class="cv-tag-list">{% for item in interests %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/cv.js' %}?v=2" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/cv.js' %}?v=3" defer></script>{% endblock %}

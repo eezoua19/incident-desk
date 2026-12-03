@@ -1,15 +1,31 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Incident Desk{% endblock %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}">{% block head %}{% endblock %}</head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">i.</span> Incident Desk</a>
-<nav class="account-nav" aria-label="Main"><a class="nav-link" href="{% url 'home' %}">CV</a>
-{% if user.is_authenticated %}<a class="nav-link" href="{% url 'incidents:list' %}">Incidents</a><span class="identity">{{ user.get_username }}{% if user.is_superuser %} <span class="role-badge">admin</span>{% endif %}</span>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet" type="submit">Log out <span aria-hidden="true">↗</span></button></form>
-{% else %}<details class="login-menu"><summary>Sign in</summary>
+<html lang="{% block document_language %}en{% endblock %}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Incident Desk{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Incident Desk{% endblock %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">{% block skip_to_content %}Skip to content{% endblock %}</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">{% block brand_mark %}i.{% endblock %}</span> {% block brand_label %}Incident Desk{% endblock %}</a>
+<nav class="account-nav" aria-label="{% block main_nav_label %}Main{% endblock %}">
+<a class="nav-link" href="{% url 'home' %}">{% block home_nav_label %}CV{% endblock %}</a>
+{% if user.is_authenticated %}
+<a class="nav-link" href="{% url 'incidents:list' %}">{% block incidents_nav_label %}Incidents{% endblock %}</a>
+<span class="identity">{{ user.get_username }}{% if user.is_superuser %} <span class="role-badge">admin</span>{% endif %}</span>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet" type="submit">{% block logout_label %}Log out{% endblock %} <span aria-hidden="true">↗</span></button></form>
+{% else %}
+<details class="login-menu"><summary>{% block login_summary %}Sign in{% endblock %}</summary>
 <form class="login-menu-form" method="post" action="{% url 'login' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'incidents:list' %}">
-<label for="menu_username">Username</label><input type="text" name="username" id="menu_username" autocomplete="username" maxlength="150" required>
-<label for="menu_password">Password</label><input type="password" name="password" id="menu_password" autocomplete="current-password" required>
-<button class="button-primary full-width" type="submit">Sign in <span aria-hidden="true">→</span></button></form></details>{% endif %}</nav></div></header>
+<label for="menu_username">{% block login_username_label %}Username{% endblock %}</label><input type="text" name="username" id="menu_username" autocomplete="username" maxlength="150" required>
+<label for="menu_password">{% block login_password_label %}Password{% endblock %}</label><input type="password" name="password" id="menu_password" autocomplete="current-password" required>
+<button class="button-primary full-width" type="submit">{% block login_submit_label %}Sign in{% endblock %} <span aria-hidden="true">→</span></button></form></details>
+{% endif %}
+</nav></div></header>
 <main id="main" class="page-shell">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
-<footer class="site-footer"><span>Incident Desk</span><span>Course workspace · Synthetic data only</span></footer>{% block scripts %}{% endblock %}</body></html>
+<footer class="site-footer"><span>{% block footer_brand %}Incident Desk{% endblock %}</span><span>{% block footer_note %}Course workspace · Synthetic data only{% endblock %}</span></footer>
+{% block scripts %}{% endblock %}
+</body></html>
