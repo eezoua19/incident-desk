@@ -15,7 +15,7 @@
     <p class="cv-summary">{{ profile.summary }}</p>
     <div class="cv-actions">
       {% if profile.email %}<a class="cv-contact-action" href="mailto:{{ profile.email }}">Me contacter <span aria-hidden="true">↗</span></a>{% endif %}
-      <button class="button-primary cv-print-button" type="button" id="print-cv">Enregistrer en PDF <span aria-hidden="true">↓</span></button>
+      <a class="button-primary cv-print-button" href="{% static 'documents/CV_Ezoua_Emmanuel.pdf' %}" download="CV_Ezoua_Emmanuel.pdf">Enregistrer en PDF <span aria-hidden="true">↓</span></a>
       {% if user.is_authenticated %}<a class="cv-app-action" href="{% url 'incidents:list' %}">Ouvrir Incident Desk <span aria-hidden="true">→</span></a>{% endif %}
     </div>
   </div>

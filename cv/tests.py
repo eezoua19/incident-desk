@@ -19,6 +19,7 @@ class HomePageTests(TestCase):
     def test_cv_highlights_contact_and_pdf_actions(self):
         response = self.client.get(reverse("home"))
         self.assertContains(response, 'href="mailto:ezouaemmanuel07@gmail.com"')
+        self.assertContains(response, 'href="/static/documents/CV_Ezoua_Emmanuel.pdf" download="CV_Ezoua_Emmanuel.pdf"')
         self.assertContains(response, 'class="button-primary cv-print-button"')
         self.assertContains(response, "Enregistrer en PDF")
 

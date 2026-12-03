@@ -19,11 +19,7 @@
     });
   });
 
-  // 2. Print / save as PDF.
-  var printBtn = document.getElementById("print-cv");
-  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
-
-  // 3. Count skill levels when the skills section first enters view.
+  // 2. Count skill levels when the skills section first enters view.
   var skillLevels = document.querySelectorAll(".skill-level[data-count]");
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function animateSkillLevels() {
@@ -40,7 +36,7 @@
     });
   }
 
-  // 4. Highlight the current section and animate skill bars in.
+  // 3. Highlight the current section and animate skill bars in.
   var tabs = document.querySelectorAll(".cv-tabs a");
   var sections = [];
   tabs.forEach(function (a) {
@@ -65,7 +61,7 @@
     animateSkillLevels();
   }
 
-  // 5. Keep the reading progress indicator in sync without updating on every scroll event.
+  // 4. Keep the reading progress indicator in sync without updating on every scroll event.
   var readingProgress = document.getElementById("cv-reading-progress");
   if (readingProgress) {
     var progressScheduled = false;
