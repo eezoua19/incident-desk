@@ -51,8 +51,8 @@ PROJECTS = [
         "name": "ÉcoleNumeriqueCI",
         "period": "2026",
         "summary": "ÉcoleNumériqueCI - Système de Gestion Scolaire (projet en cours)",
-        "details": ["Développement d'une application web pour la gestion scolaire."],
-        "tags": ["HTML,CSS"],
+        "details": [""],
+        "tags": ["À compléter"],
     },
 ]
 
