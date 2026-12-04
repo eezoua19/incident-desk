@@ -55,7 +55,7 @@ PROJECTS = [
             "Authentification, sessions, protection CSRF et en-têtes de sécurité.",
             "Accès aux incidents limité à leur propriétaire.",
             "Pipeline GitHub Actions : tests SQLite/PostgreSQL, scans SAST, dépendances, secrets et OWASP ZAP.",
-            "Application déployée sur Vercel.",
+            "Application déployée sur Vercel." ,
         ],
         "tags": ["Django", "PostgreSQL", "CI/CD", "Sécurité"],
         "links": [
